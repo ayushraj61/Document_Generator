@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Auto DOC Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      padding: 2rem;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      background: #fff;
+      padding: 2rem 3rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      max-width: 1000px;
+      width: 100%;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    fieldset {
+      border: 1px solid #ddd;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+    }
+    legend {
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 0 0.5rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 2rem;
+    }
+    .form-grid label {
+      font-weight: bold;
+      grid-column: span 2;
+    }
+    .form-grid input,
+    .form-grid select {
+      padding: 0.6rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 100%;
+    }
+    .btn {
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      text-align: center;
+      margin-right: 1rem;
+    }
+    .btn-primary {
+      background-color: #007bff;
+      color: white;
+    }
+    .btn-danger {
+      background-color: #dc3545;
+      color: white;
+    }
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2>Auto-Fill Document Generator</h2>
+  <form method="post" enctype="multipart/form-data" action="{% url 'generate_doc' %}">
+    {% csrf_token %}
+
+    <!-- ✅ CSV/IMAGE AUTO-FILL SECTION -->
+    <fieldset>
+      <legend>📂 Auto-Fill from CSV or Images (Optional)</legend>
+      <div class="form-grid">
+        <label>Upload CSV to Auto-Fill Fields:</label>
+        <input type="file" id="csv_upload" accept=".csv" />
+
+        <label>Upload Bulk Images (filenames must match field names):</label>
+        <input type="file" id="bulk_images" multiple accept=".jpg,.jpeg" />
+      </div>
+      <p><small>Examples: pictestrack.jpg, wedge_graph1.jpg, annexure_speed_certificate.jpeg, etc.</small></p>
+      <div style="text-align: center; margin-top: 1rem;">
+        <a href="/media/sample_files/sample_csv_guide.docx" download
+           style="padding: 10px 20px; background: #28a745; color: white; text-decoration: none; border-radius: 6px;">
+           📄 Download Sample CSV + Image Guide
+        </a>
+      </div>
+    </fieldset>
+
+    <!-- ✅ MANUAL ENTRY SECTIONS -->
+
+    <!-- General Information -->
+    <fieldset>
+      <legend>General Information</legend>
+      <div class="form-grid">
+        <label>Pictestrack Image:</label>
+        <input type="file" name="pictestrack" accept=".jpg,.jpeg" required />
+
+        <label>Coach Type:</label>
+        <input type="text" name="typecoach" required />
+
+        <label>Coach Number:</label>
+        <input type="text" name="coachno" required />
+
+        <label>Name of Unit:</label>
+        <input type="text" name="unit_name" required />
+
+        <label>Test Section:</label>
+        <input type="text" name="testsection" required />
+
+        <label>Zone:</label>
+        <input type="text" name="zone" required />
+
+        <label>MT Number:</label>
+        <input type="text" name="mt" required />
+
+        <label>Dated (OSC):</label>
+        <input type="date" name="Datedosc" required />
+
+        <label>ED Name:</label>
+        <input type="text" name="ed_name" required />
+
+        <label>Director Name:</label>
+        <input type="text" name="dir_name" required />
+
+        <label>ED Name (Hindi):</label>
+        <input type="text" name="edhindi" required />
+
+        <label>Director Name (Hindi):</label>
+        <input type="text" name="dirhindi" required />
+
+        <label>Title:</label>
+        <input type="text" name="titlename" required />
+
+        <label>File Reference:</label>
+        <input type="text" name="fileref" required />
+
+        <label>Test Site:</label>
+        <input type="text" name="testsite" required />
+
+        <label>Test Date From:</label>
+        <input type="date" name="testdatefrom" required />
+
+        <label>Test Date To:</label>
+        <input type="date" name="testdateto" required />
+
+        <label>Expenditure:</label>
+        <input type="text" name="expenditure" required />
+
+        <label>Test Vehicle:</label>
+        <input type="text" name="testvechile" required />
+
+        <label>Trial Speed (kmph):</label>
+        <input type="text" name="trialspeed" required />
+      </div>
+    </fieldset>
+
+    <!-- Test Period Images -->
+    <fieldset>
+      <legend>Test Period Images & Captions</legend>
+      <div class="form-grid">
+        <label>Image 1:</label>
+        <input type="file" name="image1" accept=".jpg,.jpeg"  />
+
+        <label>Caption 1:</label>
+        <input type="text" name="caption1" required />
+
+        <label>Image 2:</label>
+        <input type="file" name="image2" accept=".jpg,.jpeg" required />
+
+        <label>Caption 2:</label>
+        <input type="text" name="caption2" required />
+
+        <label>Image 3:</label>
+        <input type="file" name="image3" accept=".jpg,.jpeg" required />
+
+        <label>Caption 3:</label>
+        <input type="text" name="caption3" required />
+
+        <label>Image 4:</label>
+        <input type="file" name="image4" accept=".jpg,.jpeg" required />
+
+        <label>Caption 4:</label>
+        <input type="text" name="caption4" required />
+
+        <label>Day or Night:</label>
+        <input type="text" name="day_or_night" required />
+
+        <label>Weather:</label>
+        <input type="text" name="weather" required />
+      </div>
+    </fieldset>
+
+    <!-- Speed Test Images -->
+    <fieldset>
+      <legend>Speed Test Images</legend>
+      <div class="form-grid">
+        <label>Speed Test Image 1:</label>
+        <input type="file" name="speed_image1" accept=".jpg,.jpeg" required />
+
+        <label>Speed Test Image 2:</label>
+        <input type="file" name="speed_image2" accept=".jpg,.jpeg" required />
+      </div>
+    </fieldset>
+
+    <!-- Wedge Graphs -->
+    <fieldset>
+      <legend>Wedge Graphs</legend>
+      <div class="form-grid">
+        <label>10.1 Graph-1 (Bouncing in Loaded Condition):</label>
+        <input type="file" name="wedge_graph1" accept=".jpg,.jpeg" required />
+
+        <label>10.2 Graph-2 (Pitching in Loaded Condition):</label>
+        <input type="file" name="wedge_graph2" accept=".jpg,.jpeg" required />
+
+        <label>10.3 Graph-3 (Rolling in Loaded Condition):</label>
+        <input type="file" name="wedge_graph3" accept=".jpg,.jpeg" required />
+
+        <label>10.4 Graph-4 (Bouncing in Empty Condition):</label>
+        <input type="file" name="wedge_graph4" accept=".jpg,.jpeg" required />
+
+        <label>10.5 Graph-5 (Pitching in Empty Condition):</label>
+        <input type="file" name="wedge_graph5" accept=".jpg,.jpeg" required />
+
+        <label>10.6 Graph-6 (Rolling in Empty Condition):</label>
+        <input type="file" name="wedge_graph6" accept=".jpg,.jpeg" required />
+      </div>
+    </fieldset>
+
+    <!-- Annexures -->
+    <fieldset>
+      <legend>Annexures</legend>
+      <div class="form-grid">
+        <label>11.1 ANNEXURE 1 (Speed Certificate)</label>
+        <input type="file" name="annexure_speed_certificate" accept=".jpg,.jpeg" required />
+
+        <label>11.2 ANNEXURE 2 (Joint Safety Certificate)</label>
+        <input type="file" name="annexure_joint_safety" accept=".jpg,.jpeg" required />
+
+        <label>11.3 ANNEXURE 3 (GM Sanction)</label>
+        <input type="file" name="annexure_gm_sanction" accept=".jpg,.jpeg" required />
+
+        <label>11.4 ANNEXURE 4 (RDSO Test Scheme)</label>
+        <input type="file" name="annexure_test_scheme" accept=".jpg,.jpeg" required />
+
+        <label>11.5 ANNEXURE 5 (Design Data & Layout)</label>
+        <input type="file" name="annexure_design_data" accept=".jpg,.jpeg" required />
+
+        <label>11.6 ANNEXURE 6 (Test Stretch)</label>
+        <input type="file" name="annexure_test_stretch" accept=".jpg,.jpeg" required />
+
+        <label>11.7 ANNEXURE 7 (Loading Certificate)</label>
+        <input type="file" name="annexure_loading_certificate" accept=".jpg,.jpeg" required />
+
+        <label>11.8 ANNEXURE 8 (ON/OFF Loading by Carriage Dte.)</label>
+        <input type="file" name="annexure_on_off_loading" accept=".jpg,.jpeg" required />
+      </div>
+    </fieldset>
+
+    <!-- Submit Buttons -->
+    <div class="button-group">
+      <button type="submit" class="btn btn-primary">📝 Generate Report</button>
+      <button type="reset" class="btn btn-danger">🔄 Clear All Fields</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  // ✅ CSV upload auto-fill logic
+  document.getElementById("csv_upload").addEventListener("change", function (e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function (event) {
+      const text = event.target.result;
+      const lines = text.split("\n").filter(Boolean);
+      if (lines.length < 2) return;
+
+      const headers = lines[0].split(",").map(h => h.trim().replace(/['"]+/g, ''));
+      const values = lines[1].split(",").map(v => v.trim().replace(/['"]+/g, ''));
+
+      headers.forEach((field, index) => {
+        const input = document.querySelector(`[name="${field}"]`);
+        if (input && input.type !== "file") {
+          input.value = values[index] || "";
+        }
+      });
+    };
+    reader.readAsText(file);
+  });
+
+  // ✅ Bulk image auto-fill logic
+  document.getElementById("bulk_images").addEventListener("change", function (e) {
+    const files = e.target.files;
+    [...files].forEach(file => {
+      const name = file.name.toLowerCase();
+      document.querySelectorAll('input[type="file"]').forEach(input => {
+        const inputName = input.name.toLowerCase();
+        if (name.startsWith(inputName)) {
+          const dt = new DataTransfer();
+          dt.items.add(file);
+          input.files = dt.files;
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

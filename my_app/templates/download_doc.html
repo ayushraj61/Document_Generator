@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Document Generated</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+      background: #f4f4f4;
+      color: #333;
+    }
+    a.button {
+      display: inline-block;
+      padding: 12px 25px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      margin: 20px;
+    }
+    a:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <h2 style="color: #4CAF50;">Document Generated Successfully!</h2>
+  <p>Your file was created using data from <strong>{{ data_source }}</strong>.</p>
+  <p>
+    <a href="{{ file_url }}" class="button">Download: {{ filename }}</a>
+  </p>
+  <p><a href="{% url 'data_entry_form' %}" class="button">← Back to Data Entry</a></p>
+  <p><a href="/" class="button">← Home</a></p>
+</body>
+</html>
